@@ -10,4 +10,4 @@ class Province(db.Model):
     difficulty = db.Column(db.String, nullable=False, server_default='Medium')
     user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
     owner = db.relationship('User', back_populates="provinces")
-
+    populations = db.relationship('Population', back_populates='province', cascade="all, delete-orphan")

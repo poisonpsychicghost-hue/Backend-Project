@@ -22,7 +22,8 @@ def create_app():
     
     from . import user
     from . import province
-
+    from . import population
+    
     db.init_app(app)
     migrate.init_app(app, db)
 
