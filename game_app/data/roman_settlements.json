@@ -1,0 +1,8 @@
+{
+    "city": ["Roma", "Constantinopolis", "Ravenna", "Mediolanum", "Augusta", "Sirmium", "Alexandria Maior", "Antioch", "Ephesus", "Pompeii", "Caesareia", "Londinium", "Camulodunum", "Cosa", "Tarraco", "Salona", "Novio"],
+
+    "town": ["Bela", "Ad Pontem", "Aquae", "Municipium", "Castra", "Alesia", "Alexandria Minor", "Cularo", "Tres Taberna", "Forum Appii", "Lystra", "Sagalassos", "Vindolanda", "Magnae", "Athens", "Tiryns", "Sais", "Legio", "Eleutheropolis", "Gadara", "Pella", "Circesium", "Singara", "Sura", "Nida", "Abusina", "Lopodunum"],
+
+    "rural": ["Saepinum Hills", "Pietrabbondante", "Villa Romana", "San Giovanni", "Poggio Farms", "Vicus Martis Farms", "Settefinestre Farms", "Bliesbruck", "Vicus de Malain", "Ancre Farms", "Megalopolis", "Phenos", "Tithorea", "Delphi", "Nemea", "Pagania", "Suasa Farms", "Villa Magna", "Herdonia", "Argentomagnus", "Sanxay Temple", "Stymphalos", "Cheronea", "Stymphalos", "Aezanoi", "Armorium Farms", "Kibyra Stables", "Carucedo Mines", "Muningua Mines", "Carranque Farms", "Khirbet Qana", "Gamla Farms", "Ein Gedi", "Mamshit Stables", "Karanis", "Tebtunis Farms", "Mons Claudianus", "Mons Porphyrites", "Antikyra", "Lerna", "Tegea", "Stonea Grange", "Verbricum Farms"]
+
+}
