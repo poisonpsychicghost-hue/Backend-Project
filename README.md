@@ -10,7 +10,9 @@ BACKEND PROJECT - ROMAN PROVINCE SIMULATOR -
 
 - It will expose a clear set of API endpoints that an eventual frontend can use to run the game loop through a single public gateway.
 
---Running Locally (v0.4)--
+- As of v0.5, the backend additionally initializes and tracks population settlements per province (cities, towns, rural regions) using a randomized but reproducible name generator.
+
+--Running Locally (v0.5)--
 
 When a user spins up the app they get an authenticated Flask API that provides User + Province (Game Session) management alongside a simple Admin Route for checking total User base.
 
@@ -61,11 +63,12 @@ INTERNAL_SERVICE_TOKEN_SECRET - Will be used for internal-only access routes use
 
 --Architecture-- 
 NOTE: This section describes design targets for a future MVP v1.0 build.  
-As of v0.4, the implemented services are:
+As of v0.5, the implemented services are:
 -- User services (including Admin routes)
 -- Province services
+-- Population Services (Initialization + province-level listing via province detail)
 
-Other services (population, tax, infrastructure, events) are not yet implemented; their routes below are design-only for now.
+Other services (tax, infrastructure, events) are not yet implemented; their routes below are design-only for now.
 
 
 - This backend is structured around six logical services, separated by data ownership and responsibility.
@@ -96,12 +99,24 @@ Other services (population, tax, infrastructure, events) are not yet implemented
 -- GET /admin/system-check - auth:JWT (role == 'admin' only) - return full list of registered users
 
 - Province Services
--- POST /province/create - auth:JWT - creates a province with name and difficulty; ownership on user_id from JWT
+-- POST /province/create - auth:JWT - creates a province with name and difficulty; ownership on user_id from JWT 
+    - Automatically initializes populations for the new province based on difficulty. 
+    - response includes a 'population' field for generated settlements.
 -- GET /province/list - auth:JWT - Returns a paginated list of current user's provinces
--- GET /province/<int:id> - auth:JWT - returns a province profile if authenticated owner in JWT
+-- GET /province/<int:id> - auth:JWT - returns a province profile if authenticated owner in JWT 
+    - Includes Population field listing for all Population records for that province. 
 -- PATCH /province/<int:id> - auth:JWT - updates name and difficulty if authenticated owner from JWT or admin; Admin may also update current_turn
 -- DELETE /province/<int:id> -auth:JWT - deletes province if authenticated owner or admin
 
+- Population Services 
+--POST /population/<int:province_id>/populate -auth:JWT - generates populations for a given province for an owner or admin - Uses a JSON-backed pool of Roman-inspired settlement names and a difficulty map:
+        - easy: 1 city, 2 towns, 3 rural
+        - medium: 2 cities, 3 towns, 5 rural
+        - hard: 3 cities, 5 towns, 7 rural
+   - Returns the created Population records for that province.
+
+-- Population auto-generation on province create -- 
+    - When a new province is created via POST /province/create the backend automatically generates its initial population based on the province's difficulty. 
 
 ---END OF IMPLEMENTED ROUTES---
 
