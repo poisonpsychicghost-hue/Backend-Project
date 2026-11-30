@@ -22,7 +22,7 @@ def create_populations_for_province(province, difficulty: str, seed: int | None 
 
         for name in names:
             pop = Population(
-                province_id=province.id,
+                province_id=province,
                 region_type=region_type,
                 region_name=name,
                 population_size=population_size_value

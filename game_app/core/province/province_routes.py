@@ -2,7 +2,7 @@ from flask import Blueprint, request, jsonify, current_app, g
 from .models import Province
 from ..extensions import db
 from ..common.auth_decorators import require_auth_token
-
+from ..population.services import create_populations_for_province
 
 province_route_bp = Blueprint('province', __name__, url_prefix='/province')
 
@@ -27,9 +27,31 @@ def create_province():
 
     province = Province(name=name, difficulty=difficulty, user_id=user_id)
     db.session.add(province)
+    province = Province.query.filter_by(name=name).first()
+    populations = create_populations_for_province(province.id, province.difficulty)
+
+
     db.session.commit()
 
-    return_body = {'message': 'Province Creation Successful', 'id': province.id, 'name': province.name, 'user_id': province.user_id, 'created_at': province.created_at, 'difficulty': province.difficulty, 'current_turn': province.current_turn}
+    return_body = {
+        'message': 'Province Creation Successful',
+        'id': province.id, 
+        'name': province.name, 
+        'user_id': province.user_id, 
+        'created_at': province.created_at, 
+        'difficulty': province.difficulty, 
+        'current_turn': province.current_turn,
+        "populations": [
+            {
+                "id": p.id,
+                "region_type": p.region_type,
+                "region_name": p.region_name,
+                "population_size": p.population_size
+            }
+            for p in populations
+        ],
+        
+        }
     return jsonify(return_body), 201
 
 @require_auth_token
@@ -84,7 +106,16 @@ def province_by_id(id):
             'current_turn': province.current_turn,
             'created_at': province.created_at,
             'difficulty': province.difficulty,
-            'owner': province.owner.username
+            'owner': province.owner.username,
+            "populations": [
+                {
+                    "id": p.id,
+                    "region_type": p.region_type,
+                    "region_name": p.region_name,
+                    "population_size": p.population_size
+                    }
+                    for p in province.populations
+            ],
         }
         return jsonify(return_body), 200
     
