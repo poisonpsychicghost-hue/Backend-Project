@@ -3,9 +3,11 @@ from .models import Population
 from ..province.models import Province
 from .services import create_populations_for_province
 from ..extensions import db
+from ..common.auth_decorators import require_auth_token
 
 population_route_bp = Blueprint("population", __name__, url_prefix="/population")
 
+@require_auth_token
 def populate_province(province_id):
     if not request.is_json:
         return jsonify({"code": "Bad Request", "message": "Request Must Be JSON"}), 400
@@ -14,8 +16,14 @@ def populate_province(province_id):
 
 
     province = Province.query.filter_by(id=province_id).first()
+    is_owner = g.user_id == province.user_id
+    is_admin = g.role == "admin"
+
     if province is None:
         return jsonify({"code": "Not Found", "message": "Province Not Found"})
+    if not (is_owner or is_admin):
+        return jsonify({"code": "Forbidden", "message": "Operation Not Allowed"}), 403
+
     if province.difficulty:
         difficulty = province.difficulty 
     else: difficulty = "medium"
