@@ -2,7 +2,7 @@ from flask import Blueprint, request, jsonify, current_app, g
 from werkzeug.security import generate_password_hash, check_password_hash
 from .models import User
 from ..extensions import db
-from .auth_decorators import require_auth_token
+from ..common.auth_decorators import require_auth_token
 import jwt
 import datetime
 

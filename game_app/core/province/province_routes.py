@@ -1,7 +1,8 @@
 from flask import Blueprint, request, jsonify, current_app, g
 from .models import Province
 from ..extensions import db
-from ..user.auth_decorators import require_auth_token
+from ..common.auth_decorators import require_auth_token
+
 
 province_route_bp = Blueprint('province', __name__, url_prefix='/province')
 

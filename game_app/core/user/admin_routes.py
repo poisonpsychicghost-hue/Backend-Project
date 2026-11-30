@@ -1,4 +1,4 @@
-from .auth_decorators import require_auth_token
+from ..common.auth_decorators import require_auth_token
 from .models import User
 from flask import Blueprint, g, jsonify
 
