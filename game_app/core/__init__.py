@@ -2,7 +2,7 @@ import os
 from flask import Flask
 from dotenv import load_dotenv
 from .extensions import db, migrate
-from .blueprints.base import base_game_bp
+from .common.blueprints.base import base_game_bp
 from .user.user_routes import user_route_bp
 from .user.admin_routes import admin_route_bp
 from .province.province_routes import province_route_bp
