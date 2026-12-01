@@ -118,19 +118,20 @@ Other services (tax, infrastructure, events) are not yet implemented; their rout
 -- Population auto-generation on province create -- 
     - When a new province is created via POST /province/create the backend automatically generates its initial population based on the province's difficulty. 
 
+ -- GET /population/<int:province_id>/<int:population_id> - auth:JWT - 
+      returns population and unrest data for a single region the user owns (or admin).
+
+
+-- POST /end-turn - auth:JWT - 
+    gateway endpoint called by the frontend when the player ends a turn.
+    Currently:
+      - validates province ownership
+      - computes new population_size, growth_rate, and happiness per region
+      - calls internal PATCH /population/<province_id> with the computed values
+      - returns the population update summary
+
+
 ---END OF IMPLEMENTED ROUTES---
-
---Public routes – population-service--
-
-    - GET /population/{provinceId} – list population and unrest data for all regions in a province.
-
-    - GET /population/{provinceId}/{regionId} – get population and unrest data for a single region.
-
-*Internal-only*
-
-    - POST /population – initialize population data for a new game (called during new province creation).
-
-    - PATCH /population/{provinceId} – apply end-turn population updates for a province (part of end-turn processing).
 
 --Public routes – tax-service--
 
