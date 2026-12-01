@@ -49,9 +49,41 @@ def populate_province(province_id):
         ],
     }), 201
 
+@require_auth_token
+def get_population_region(province_id, population_id):
+    province = Province.query.filter_by(id=province_id).first()
+    if province is None:
+        return jsonify({'code': 'Not Found', 'message': 'Province Not Found'}), 404
+    
+    is_owner = g.user_id == province.user_id
+    is_admin = g.role == 'admin'
+    if not (is_owner or is_admin):
+            return jsonify({'code': 'Forbidden', 'message': 'You do not have permission to view this Population.'}), 403
+    
+    population = Population.query.filter_by(id=population_id, province_id=province_id).first()
+    if population is None:
+        return jsonify({'code': 'Not Found', 'message': 'Population Not Found'}), 404
+    
+    return_body = {
+    "province": province.name,
+    "region_type": population.region_type,
+    "region_name": population.region_name,
+    "population_size": population.population_size,
+    "growth_rate": population.growth_rate,
+    "happiness": population.happiness
+    }
 
+    return jsonify(return_body), 200
+
+    
 population_route_bp.add_url_rule(
     "/<int:province_id>/populate",
     view_func=populate_province,
     methods=["POST"]
+)
+
+population_route_bp.add_url_rule(
+    "/<int:province_id>/<int:population_id>",
+    view_func=get_population_region,
+    methods=["GET"]
 )
